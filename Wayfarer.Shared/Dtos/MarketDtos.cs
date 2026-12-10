@@ -1,0 +1,13 @@
+using System.ComponentModel.DataAnnotations;
+namespace Wayfarer.Shared.Dtos;
+public record PartnerInput([Required,RegularExpression("^(Agency|Guide)$")]string Role,[Required,StringLength(100)]string Name,[Required,StringLength(1500)]string Biography,[Required,StringLength(150)]string Languages);
+public record AssignInput(Guid? GuideId);
+public record ListingInput([Required]string Slug,[Required,RegularExpression("^(Package|Experience|Guide|Hotel)$")]string Kind,[Required,StringLength(120)]string Title,[Required,StringLength(1500)]string Description,[Range(1,100000)]decimal Price,[Range(1,500)]int Capacity,DateOnly From,DateOnly Until);
+public record CheckoutInput(Guid RequestKey,[Required,MinLength(1),MaxLength(12)]Guid[] ListingIds,DateOnly Date,[Range(1,50)]int Travelers,[Range(1,60)]int Nights,decimal ExpectedTotal,ReservationSelection[]? Selections=null,[StringLength(60)]string? Payment=null);
+public record ReservationSelection(Guid ListingId,string[]? Seats=null,string[]? ReturnSeats=null,[Range(0,100)]int CheckedBags=0,[Range(0,50)]int Rooms=0);
+public record JourneyInput([Required]string Slug,DateOnly Date,[Range(1,50)]int Travelers,[Range(1,60)]int Nights,[Range(1,1000000)]decimal Budget,[Required,StringLength(100)]string Style);
+public record JourneyRequestInput(Guid PartnerId,[Required]string Slug,DateOnly Date,[Range(1,50)]int Travelers,[Range(1,60)]int Nights,[Range(1,1000000)]decimal Budget,[Required,StringLength(2000)]string Preferences);
+public record PostInput([Required,RegularExpression("^(Story|Companion)$")]string Kind,[Required,StringLength(120)]string Title,string? Slug,[Required,StringLength(4000)]string Body,DateOnly Date,[Range(0,1000000)]decimal Budget,[StringLength(120)]string? Place=null,[StringLength(120)]string? Country=null,[StringLength(800)]string? Image=null,double? Lat=null,double? Lon=null);
+public record JourneyProposalInput([Required,StringLength(2000)]string Text,[Required,MinLength(1),MaxLength(12)]Guid[] ListingIds);
+public record TextInput([Required,StringLength(2000)]string Text);
+public record ReviewInput([Range(1,5)]int Rating,[Required,StringLength(2000)]string Text);

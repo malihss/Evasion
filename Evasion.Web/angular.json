@@ -1,0 +1,44 @@
+{
+ "version": 1,
+ "projects": {
+  "evasion": {
+   "projectType": "application",
+   "root": "",
+   "sourceRoot": "src",
+   "architect": {
+    "build": {
+     "builder": "@angular/build:application",
+     "options": {
+      "browser": "src/main.ts",
+      "polyfills": [
+       "zone.js"
+      ],
+      "tsConfig": "tsconfig.json",
+      "index": "src/index.html",
+      "assets": [
+       {
+        "glob": "**/*",
+        "input": "public"
+       }
+      ],
+      "styles": [
+       "node_modules/leaflet/dist/leaflet.css",
+       "src/styles.css"
+      ],
+      "outputPath": "dist/evasion",
+      "allowedCommonJsDependencies": [
+       "leaflet"
+      ],
+      "outputHashing": "all"
+     }
+    },
+    "serve": {
+     "builder": "@angular/build:dev-server",
+     "options": {
+      "buildTarget": "evasion:build"
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,17 @@
+# Dependencies and build output
+node_modules/
+bin/
+obj/
+dist/
+.angular/
+app/
+# Local files
+.DS_Store
+_backup_before_redesign/
+*.eml
+*.env
+.env*
+*.log
+.vs/
+.vscode/
+.idea/
